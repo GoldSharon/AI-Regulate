@@ -1,0 +1,10 @@
+services:
+  ui:
+    networks:
+      - default
+      - agentdesk
+
+networks:
+  agentdesk:
+    external: true
+    name: ${AGENTDESK_NETWORK:-clausework-agentdesk_default}

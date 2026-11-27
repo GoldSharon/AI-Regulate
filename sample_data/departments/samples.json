@@ -1,0 +1,29 @@
+[
+  {
+    "department": "RBI", "file": "rbi-card-operations.pdf", "title": "Card authorisation changes", "issued": "2026-11-20",
+    "intro": "Training scenario for the card operations desk of a fictional financial group. The desk operates the POS Switch and publishes terminal rule changes.",
+    "clauses": [
+      "Before activating any contactless threshold change, Card Operations must record a second operator's approval in the POS Switch change record.",
+      "On the day a threshold change goes live, Card Operations must publish the new threshold and its activation date to branch staff.",
+      "At every terminal release, Card Operations must test that a customer can insert the card instead of tapping and retain the test result."
+    ]
+  },
+  {
+    "department": "SEBI", "file": "sebi-settlement-disputes.pdf", "title": "Settlement dispute handoffs", "issued": "2026-11-21",
+    "intro": "Training scenario for a fictional securities settlement desk that shares the group's Switch Case Hub. The desk reconciles disputed transfers between participating firms.",
+    "clauses": [
+      "Before a participating firm goes live, Payment Network Operations must confirm its access to the Switch Case Hub and retain the access test.",
+      "By the end of each business day, Payment Network Operations must reconcile unresolved settlement disputes against the settlement exception queue.",
+      "If a settlement dispute remains unresolved after two business days, Payment Network Operations must notify the settlement desk supervisor in writing."
+    ]
+  },
+  {
+    "department": "IRDAI", "file": "irdai-claims-service.pdf", "title": "Claim payment complaints", "issued": "2026-11-22",
+    "intro": "Training scenario for a fictional insurance servicing desk. Disputes Operations uses the group's Claims Portal to track complaints about failed claim payments.",
+    "clauses": [
+      "Within one business day of receiving a claim payment complaint, Disputes Operations must issue a case reference to the policyholder.",
+      "On receipt of a branch complaint, Disputes Operations must register it in the Claims Portal against the customer reference.",
+      "While a claim payment complaint remains open, Disputes Operations must send the policyholder a written status update every five business days."
+    ]
+  }
+]

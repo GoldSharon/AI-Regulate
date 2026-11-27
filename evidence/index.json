@@ -1,0 +1,86 @@
+{
+  "clauses": [
+    {
+      "id": "DEMO-VA-01 §4.2", "document": "DEMO-VA-01", "locator": "p. 1, §4.2",
+      "issued": "2026-01-05", "effective": "2026-02-01",
+      "text": "Review active supplier accounts weekly. Remove supplier access within 7 days after vendor termination. Vendor termination means the time the vendor contract ends, not the time a service ticket is opened."
+    },
+    {
+      "id": "DEMO-VA-01 §6.1", "document": "DEMO-VA-01", "locator": "p. 1, §6.1",
+      "issued": "2026-01-05", "effective": "2026-02-01",
+      "text": "On the first calendar day of each month, publish the service-desk hours on the vendor bulletin board."
+    },
+    {
+      "id": "DEMO-VA-02 §2.1", "document": "DEMO-VA-02", "locator": "p. 1, §2.1",
+      "issued": "2026-02-16", "effective": "2026-03-01",
+      "text": "This deadline applies to vendor terminations on or after 2026-03-01. Remove supplier access within 24 hours after vendor termination. This replaces only the 7-day removal deadline in DEMO-VA-01 §4.2. The clock still starts when the vendor contract ends.\n\nWhat remains in force\nThe weekly review of active supplier accounts in DEMO-VA-01 §4.2 continues. This amendment does not change the bulletin notice in DEMO-VA-01 §6.1."
+    },
+    {
+      "id": "DEMO-VA-03 §1.1", "document": "DEMO-VA-03", "locator": "#clause-1-1 (§1.1)",
+      "issued": "2026-03-18", "effective": "2026-04-01",
+      "text": "Withdraws: DEMO-VA-01 §6.1, Monthly bulletin notice, in full.\n\nBeginning 2026-04-01, the monthly service-desk hours notice is no longer required. The notice otherwise due on 2026-04-01 is the first one not required. There is no replacement notice.\n\nThis withdrawal does not change the supplier-access requirements in DEMO-VA-01 §4.2 as amended by DEMO-VA-02 §2.1."
+    }
+  ],
+  "internal": [
+    {
+      "id": "P-17", "document": "DEMO-HB-01", "locator": "v1.0 §8 · P-17 · Supplier access",
+      "kind": "policy", "status": "approved", "effective": "2026-02-01",
+      "text": "Identity Operations reviews active supplier accounts in IAM weekly. When a vendor contract ends, the team removes the supplier's IAM access in the next weekly run, within 7 days after vendor termination. There is no separate termination-triggered run. Record the removal in the IAM batch log. The control register identifies this procedure as C-17."
+    },
+    {
+      "id": "P-24", "document": "DEMO-HB-01", "locator": "v1.0 §9 · P-24 · Customer data in Mossquill Desk",
+      "kind": "policy", "status": "approved", "effective": "2026-02-01",
+      "text": "Do not enter, upload or store customer data in Mossquill Desk. This includes customer names, contact details and ticket text, even when names have been removed. Only fully invented examples that were not derived from customer records may be used. If the origin of an example is unclear, do not upload it; ask the workspace steward."
+    },
+    {
+      "id": "DEMO-HB-01 §9.1", "document": "DEMO-HB-01", "locator": "v1.0 §9.1 · Employee Q&A sources",
+      "kind": "policy", "status": "approved", "effective": "2026-02-01",
+      "text": "Answer employee policy questions only from approved, effective internal policy. Cite the handbook version and clause. Pending or draft proposals cannot grant an exception. If no approved policy covers the question, say so and refer it to the policy owner rather than inferring permission."
+    },
+    {
+      "id": "P-31", "document": "DEMO-HB-01", "locator": "v1.0 §10 · P-31 · Bulletin notices",
+      "kind": "policy", "status": "approved", "effective": "2026-02-01",
+      "text": "On the first calendar day of each month, Service Communications posts the service-desk hours on the vendor bulletin board. Record the publication date in the bulletin archive. This procedure concerns notices, not supplier account access."
+    },
+    {
+      "id": "DEMO-P24 §1", "document": "DEMO-P24", "locator": "v1.1 §1 · P-24 · Proposed exception",
+      "kind": "proposal", "status": "pending", "submitted": "2026-04-08", "effective": null,
+      "text": "If approved, a workspace steward could authorize staff to paste a customer ticket excerpt into Mossquill Desk after removing names and contact details. The proposed exception would not permit uploading the original ticket or its attachments.\n\nNo pilot or exception is in force. Do not use this document as authority for employee Q&A."
+    },
+    {
+      "id": "DEMO-CR-01 header", "document": "DEMO-CR-01", "locator": "Controls!A1:F1", "kind": "header",
+      "text": "control_id\tpolicy_id\tcontrol_name\tsystem\towner\tprocedure"
+    },
+    {
+      "id": "C-17", "document": "DEMO-CR-01", "locator": "Controls!A2:F2", "kind": "control",
+      "text": "C-17\tP-17\tSupplier access removal\tIAM\tIdentity Operations\tReview active accounts and remove terminated suppliers in the weekly run."
+    },
+    {
+      "id": "C-24", "document": "DEMO-CR-01", "locator": "Controls!A3:F3", "kind": "control",
+      "text": "C-24\tP-24\tWorkspace input check\tMossquill Desk\tWorkspace Stewardship\tAllow only fully invented examples; exclude customer-derived material."
+    },
+    {
+      "id": "C-31", "document": "DEMO-CR-01", "locator": "Controls!A4:F4", "kind": "control",
+      "text": "C-31\tP-31\tMonthly hours notice\tVendor Bulletin Board\tService Communications\tPublish service-desk hours on the first calendar day of each month."
+    },
+    {
+      "id": "main.customer_contacts", "document": "DEMO-DB-01", "locator": "main.sqlite_schema: table customer_contacts", "kind": "schema",
+      "text": "CREATE TABLE customer_contacts (\n                customer_ref TEXT NOT NULL PRIMARY KEY,\n                contact_email TEXT,\n                contact_phone TEXT\n            ) WITHOUT ROWID"
+    },
+    {
+      "id": "main.service_catalog", "document": "DEMO-DB-01", "locator": "main.sqlite_schema: table service_catalog", "kind": "schema",
+      "text": "CREATE TABLE service_catalog (\n                service_code TEXT NOT NULL PRIMARY KEY,\n                retention_days INTEGER NOT NULL CHECK (retention_days >= 0),\n                is_enabled INTEGER NOT NULL CHECK (is_enabled IN (0, 1))\n            ) WITHOUT ROWID"
+    }
+  ],
+  "edges": [
+    {"source": "DEMO-VA-02 §2.1", "relation": "amends_in_part", "target": "DEMO-VA-01 §4.2"},
+    {"source": "DEMO-VA-02 §2.1", "relation": "references", "target": "DEMO-VA-01 §6.1"},
+    {"source": "DEMO-VA-03 §1.1", "relation": "withdraws_in_full", "target": "DEMO-VA-01 §6.1"},
+    {"source": "DEMO-VA-03 §1.1", "relation": "references", "target": "DEMO-VA-01 §4.2"},
+    {"source": "DEMO-VA-03 §1.1", "relation": "references", "target": "DEMO-VA-02 §2.1"},
+    {"source": "P-17", "relation": "references", "target": "C-17"},
+    {"source": "C-17", "relation": "lists_policy", "target": "P-17"},
+    {"source": "C-24", "relation": "lists_policy", "target": "P-24"},
+    {"source": "C-31", "relation": "lists_policy", "target": "P-31"}
+  ]
+}

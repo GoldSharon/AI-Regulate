@@ -1,0 +1,9 @@
+# Officer review | Supplier access and bulletin notices
+
+**To:** Compliance officer, Alder Quay Service Cooperative · **As of:** 2026-04-10 · **Status:** Fictional review memo; no decision recorded.
+
+**Refer the access-removal procedure to Identity Operations.** The baseline said “Remove supplier access within 7 days after vendor termination.” [DEMO-VA-01 §4.2 | p. 1, §4.2] For contracts ending on or after March 1, the amendment says “Remove supplier access within 24 hours after vendor termination.” [DEMO-VA-02 §2.1 | p. 1, §2.1] The clock starts at contract end, not ticket creation. A February 28 termination at 10:00 UTC was due March 7 at 10:00 UTC; a March 1 termination at the same time was due March 2. These are examples, not observed events.
+
+Keep the weekly account review: “The weekly review of active supplier accounts in DEMO-VA-01 §4.2 continues.” [DEMO-VA-02 §2.1 | p. 1, §2.1] But the approved handbook says “There is no separate termination-triggered run.” [P-17 | v1.0 §8 · P-17 · Supplier access] C-17 confirms the design: “Review active accounts and remove terminated suppliers in the weekly run.” [C-17 | Controls!A2:F2] Weekly processing cannot guarantee removal within 24 hours. Ask Identity Operations to propose a contract-end trigger in IAM and retain the removal log. This is a **procedure gap**, not proof that an account was removed late; no remediation date or task has been authorized.
+
+**Keep the bulletin decision separate.** The March 1 notice was required. The withdrawal was issued March 18 and effective April 1: “The notice otherwise due on 2026-04-01 is the first one not required. There is no replacement notice.” [DEMO-VA-03 §1.1 | #clause-1-1 (§1.1)] It withdraws §6.1 only. P-31 still says “Record the publication date in the bulletin archive.” [P-31 | v1.0 §10 · P-31 · Bulletin notices] Service Communications owns C-31 (`Controls!A4:F4`); ask whether to revise that internal procedure rather than treating it as repealed.

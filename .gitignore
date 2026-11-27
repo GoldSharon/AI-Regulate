@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+.verify/
+__pycache__/
+*.pyc
+.cache/
+node_modules/
+dist/
+artifacts/
+output/
+qa-output/
+test-results/
+playwright-report/

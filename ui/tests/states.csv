@@ -1,0 +1,23 @@
+surface,kind,state,status,evidence,note
+Case register,data_view,loading,DONE,test:loading offline server error malformed response and empty are distinct,
+Case register,data_view,empty,DONE,test:queue accepts only allowed documents,
+Case register,data_view,error,DONE,test:loading offline server error malformed response and empty are distinct,
+Case register,data_view,populated,DONE,qa-output/register-1440.png,
+Case register,data_view,long_content,DONE,qa-output/finding-320.png,
+Case register,data_view,offline,DONE,test:loading offline server error malformed response and empty are distinct,
+Case register,data_view,stale,DONE,test:failed refresh preserves snapshot,
+Officer decision,form,default,DONE,qa-output/finding-1440.png,
+Officer decision,form,focus_visible,DONE,tests/workbench.spec.js,Keyboard focus and responsive layout
+Officer decision,form,validation_error,DONE,test:material non-gap edit stays pending,
+Officer decision,form,submitting,DONE,test:denied review clears the key,
+Officer decision,form,success,DONE,test:verified covered can be signed off,
+Officer decision,form,server_error,DONE,test:conflict locks stale drafts,
+Intake,form,default,DONE,qa-output/register-1440.png,
+Intake,form,focus_visible,DONE,qa-output/snapshot-1440.json,Real Tab pass
+Intake,form,validation_error,NA,,Native select restricts input to the three allowed values
+Intake,form,submitting,DONE,tests/workbench.spec.js,Queue submission
+Intake,form,success,DONE,test:queue accepts only allowed documents,
+Intake,form,server_error,DONE,test:uncertain intake delivery,
+Workbench,page,narrow_320,DONE,qa-output/register-320.png,
+Workbench,page,wide_1440,DONE,qa-output/register-1440.png,
+Workbench,page,long_content,DONE,qa-output/finding-320.png,

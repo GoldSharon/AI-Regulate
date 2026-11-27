@@ -1,0 +1,13 @@
+.env*
+.git
+**/.verify
+**/.venv
+**/__pycache__
+**/node_modules
+**/dist
+ui
+evidence/evaluation
+tests
+public_demo/.cache
+public_demo/gold.json
+artifacts

@@ -1,0 +1,105 @@
+name: clausework-lab
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17-bookworm
+    environment:
+      POSTGRES_DB: clausework_lab
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD}
+    volumes:
+      - labdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U lab -d clausework_lab]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    command: [uvicorn, lab.api:app, --host, 0.0.0.0, --port, '8000']
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD}@db/clausework_lab
+      OFFICER_ID: ${OFFICER_ID:-demo-officer}
+      OFFICER_KEY: ${OFFICER_KEY:?set OFFICER_KEY}
+    volumes:
+      - ${PUBLIC_DEMO_CACHE:-./public_demo/.cache/published}:/app/public_demo/.cache:ro
+    ports: ['127.0.0.1:${LAB_API_PORT:-8791}:8000']
+  mailer:
+    build: .
+    command: [python, -m, lab.mailer]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD}@db/clausework_lab
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      TICKET_APP_URL: ${TICKET_APP_URL:-}
+  worker:
+    build:
+      context: .
+      args:
+        INSTALL_ASSURANCE: ${INSTALL_ASSURANCE:-0}
+    depends_on:
+      db: {condition: service_healthy}
+    extra_hosts: ['host.docker.internal:host-gateway']
+    volumes:
+      - ${PUBLIC_DEMO_CACHE:-./public_demo/.cache/published}:/app/public_demo/.cache:ro
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD}@db/clausework_lab
+      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL:-}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-gpt-6.2-astra}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-text-embedding-ada-002}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      ASSURANCE_LIVE: ${ASSURANCE_LIVE:-0}
+      ASSURANCE_JUDGE_PYTHON: /opt/judges/bin/python
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGWATCH_OTLP_ENDPOINT: ${LANGWATCH_OTLP_ENDPOINT:-}
+      LANGWATCH_API_KEY: ${LANGWATCH_API_KEY:-}
+  agents:
+    build:
+      context: .
+      args:
+        INSTALL_ASSURANCE: ${POLICY_EVAL_LIVE:-1}
+    extra_hosts: ['host.docker.internal:host-gateway']
+    command: [uvicorn, lab.agent_api:app, --host, 0.0.0.0, --port, '8000']
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD}@db/clausework_lab
+      AZURE_OPENAI_BASE_URL: ${AZURE_OPENAI_BASE_URL:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-gpt-6.2-astra}
+      MONITOR_INTERVAL_SECONDS: ${MONITOR_INTERVAL_SECONDS:-3600}
+      POLICY_EVAL_LIVE: ${POLICY_EVAL_LIVE:-1}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGWATCH_OTLP_ENDPOINT: ${LANGWATCH_OTLP_ENDPOINT:-}
+      LANGWATCH_API_KEY: ${LANGWATCH_API_KEY:-}
+    ports: ['127.0.0.1:${LAB_AGENTS_PORT:-8792}:8000']
+  monitor:
+    build: .
+    command: [python, -m, lab.monitor]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD}@db/clausework_lab
+      MONITOR_INTERVAL_SECONDS: ${MONITOR_INTERVAL_SECONDS:-3600}
+    restart: unless-stopped
+  ui:
+    build: ./ui
+    depends_on: [api, agents]
+    environment:
+      API_PROXY: http://api:8000
+      AGENTS_PROXY: http://agents:8000
+    ports: ['127.0.0.1:${LAB_UI_PORT:-8790}:5173']
+volumes:
+  labdata:

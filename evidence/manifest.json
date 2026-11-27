@@ -1,0 +1,102 @@
+{
+  "id": "clausework-lab-fictional-evidence", "version": 1,
+  "fictional": true, "as_of": "2026-04-10", "hash_algorithm": "sha256",
+  "provenance": "Byte copies of the seven instruments in clausework-next/samples/fictional (DEMO-PACK-01 v1.0). No real law, customer records or findings.",
+  "runtime_index": "index.json",
+  "evaluation_only": ["evaluation/officer-memo.md", "evaluation/ground-truth.json"],
+  "artifacts": [
+    {
+      "id": "DEMO-VA-01",
+      "kind": "circular",
+      "title": "Supplier access and bulletin notices",
+      "status": "issued",
+      "dates": {"issued": "2026-01-05", "effective": "2026-02-01"},
+      "file": "sources/DEMO-VA-01.pdf",
+      "sha256": "cde3cee95ef0075f64ed80ad52599a7af79409e9dd992b981fece7d44c3e4a01",
+      "locators": [
+        {"id": "DEMO-VA-01 §4.2", "page": 1, "anchor": "DEMO-VA-01 §4.2", "heading": "Supplier access"},
+        {"id": "DEMO-VA-01 §6.1", "page": 1, "anchor": "DEMO-VA-01 §6.1", "heading": "Monthly bulletin notice"}
+      ]
+    },
+    {
+      "id": "DEMO-VA-02",
+      "kind": "circular",
+      "title": "Supplier access after vendor termination",
+      "status": "issued",
+      "dates": {"issued": "2026-02-16", "effective": "2026-03-01"},
+      "file": "sources/DEMO-VA-02.pdf",
+      "sha256": "12f76c7c6937d84fcd38a4e7632f33098c466f5006b190e7a0d0ba52efa0a98e",
+      "locators": [
+        {"id": "DEMO-VA-02 §2.1", "page": 1, "anchor": "DEMO-VA-02 §2.1", "heading": "Replacement removal deadline"}
+      ]
+    },
+    {
+      "id": "DEMO-VA-03",
+      "kind": "circular",
+      "title": "Withdrawal of the monthly bulletin notice",
+      "status": "issued",
+      "dates": {"issued": "2026-03-18", "effective": "2026-04-01"},
+      "file": "sources/DEMO-VA-03.html",
+      "sha256": "84afa832d6bd51ff448c84bbcc0db2497de34ccf6ebeee329e82e638800031a1",
+      "locators": [
+        {"id": "DEMO-VA-03 §1.1", "fragment": "#clause-1-1", "heading": "DEMO-VA-03 §1.1 · Notice withdrawn"}
+      ]
+    },
+    {
+      "id": "DEMO-HB-01",
+      "kind": "policy_handbook",
+      "title": "Staff handbook: access, workspaces and notices",
+      "version": "1.0",
+      "status": "approved",
+      "dates": {"approved": "2026-01-20", "effective": "2026-02-01"},
+      "file": "sources/DEMO-HB-01-v1.0-approved.md",
+      "sha256": "e87234fd1ed7fd62d2e47952937bc20ef984b26358aac58ea157d6cbec4eeab7",
+      "locators": [
+        {"id": "DEMO-HB-01 §8", "policy_id": "P-17", "heading": "§8 · P-17 · Supplier access"},
+        {"id": "DEMO-HB-01 §9", "policy_id": "P-24", "heading": "§9 · P-24 · Customer data in Mossquill Desk"},
+        {"id": "DEMO-HB-01 §9.1", "policy_id": "P-24", "heading": "§9.1 · Employee Q&A sources"},
+        {"id": "DEMO-HB-01 §10", "policy_id": "P-31", "heading": "§10 · P-31 · Bulletin notices"}
+      ]
+    },
+    {
+      "id": "DEMO-P24",
+      "kind": "policy_proposal",
+      "title": "Proposal: redacted excerpts in Mossquill Desk",
+      "version": "1.1",
+      "status": "pending",
+      "dates": {"submitted": "2026-04-08", "approved": null, "effective": null},
+      "file": "sources/DEMO-P24-v1.1-pending.md",
+      "sha256": "5691891f9985159f6b6e71dc5f233a7b1f5cb5101fc234f258fcf4ee017dedd5",
+      "locators": [
+        {"id": "DEMO-P24 §1", "policy_id": "P-24", "heading": "§1 · P-24 · Proposed exception"}
+      ]
+    },
+    {
+      "id": "DEMO-CR-01",
+      "kind": "control_register",
+      "title": "Baseline control register",
+      "version": "1.0",
+      "dates": {"snapshot": "2026-02-01"},
+      "file": "sources/DEMO-CR-01-v1.0.xlsx",
+      "sha256": "aae35e158d48390a70d443e37ff09603abb6aac30dd890437c2a172ec4b500d3",
+      "locators": [
+        {"id": "C-17", "sheet": "Controls", "range": "A2:F2", "policy_id": "P-17"},
+        {"id": "C-24", "sheet": "Controls", "range": "A3:F3", "policy_id": "P-24"},
+        {"id": "C-31", "sheet": "Controls", "range": "A4:F4", "policy_id": "P-31"}
+      ]
+    },
+    {
+      "id": "DEMO-DB-01",
+      "kind": "schema_only_database",
+      "title": "Contact and service catalog schema",
+      "version": "1",
+      "dates": {"snapshot": "2026-04-09"},
+      "file": "sources/DEMO-DB-01.sqlite",
+      "sha256": "872eacfbdea62ca85d7c01bcb9aa9fbc2aa522f8658c9122bd46e0c1521d6e4c",
+      "locators": [
+        {"id": "main.customer_contacts", "table": "customer_contacts", "columns": ["customer_ref", "contact_email", "contact_phone"]},
+        {"id": "main.service_catalog", "table": "service_catalog", "columns": ["service_code", "retention_days", "is_enabled"]}
+      ]
+    }
+  ]
+}

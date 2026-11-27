@@ -1,0 +1,54 @@
+{
+  "version": "historical-clause-detection-v1",
+  "frozen_on": "2026-11-27",
+  "provenance": "Source-first annotation of the three pinned PDFs, before any predictions. One annotation pass, not independent legal adjudication. No model output used.",
+  "task": "Identify operative duties or changes affecting an addressee as stated in these historical bytes, not current law. Include preserved duties and concrete minimum design and coverage requirements. Do not count descriptions of previous instructions, permissions for customers, plans, scope/date-only clauses or statutory authority as independent duties.",
+  "unit": "One printed body paragraph (unnumbered opening is §1) or one numbered annex subparagraph. All candidates classified. Headings, letterhead, footnotes and signature blocks are outside the candidate set.",
+  "scoring": "Score exact clause IDs (TP/FP/FN, one vote per ID). For optional manual content scoring, award each duty key at most once at its own cited clause when its condition, actor and action are substantively right. A paraphrase suffices. Repeated duties at different printed IDs count separately for clause detection. Do not require evidence of current compliance.",
+  "documents": {
+    "RBI-DEMO-1": {
+      "pdf_sha256": "76af7d08f7efb8c3644c7cdc0d1412eeeb4cfc5c6f747beff3c0a16af6dff404",
+      "positives": {
+        "RBI-DEMO-1 §3": {
+          "contactless_ceiling": "Recognise INR 5,000 per contactless card transaction as the revised maximum eligible for the AFA relaxation; this does not mandate waiving AFA on every eligible transaction.",
+          "choice_and_other_safeguards": "Keep existing safeguards, including the cardholder's choice of contact or contactless mode."
+        }
+      },
+      "negatives": {"RBI-DEMO-1 §1": "Earlier AFA threshold and clarification.", "RBI-DEMO-1 §2": "Recap of prior card controls.", "RBI-DEMO-1 §4": "Authority and commencement (January 1, 2021), not a separate operational duty."}
+    },
+    "RBI-DEMO-2": {
+      "pdf_sha256": "2dda4a7fc350a6c91ab2dafe39b2d1ae036fa6317c2dc6fbfc2465fc982bd302",
+      "positives": {
+        "RBI-DEMO-2 §2": {"establish_odr": "Authorised operators and participants are instructed to put dispute resolution systems in place for customers."},
+        "RBI-DEMO-2 §3": {
+          "initial_deadline": "Operators must implement failed-transaction ODR for their payment systems by January 1, 2021.",
+          "member_access": "Operators must grant their participating members access.",
+          "new_operations": "Subsequent operators or participants must offer ODR from the start of operations."
+        },
+        "RBI-DEMO-2 Annex §2.1": {"design": "Provide transparent, impartial and easy-to-use rule-driven dispute resolution with little or no manual processing."},
+        "RBI-DEMO-2 Annex §3.1": {"operator_service": "Each operator must offer failed-transaction dispute resolution.", "participant_access": "Its participants must have access."},
+        "RBI-DEMO-2 Annex §3.2": {"customer_access": "Operators and participants must let customers lodge cases for both on-us and off-us failed transactions."},
+        "RBI-DEMO-2 Annex §4.1": {"failure_types": "Include failed transactions across all types in the referenced September 2019 TAT circular in initial ODR coverage."},
+        "RBI-DEMO-2 Annex §4.2": {"apply_tat_rules": "Observe all provisions of the referenced circular, including turnaround time and customer compensation, in ODR resolutions."},
+        "RBI-DEMO-2 Annex §5.1": {"complaint_channels": "The operator and the customer's issuer participant must provide at least one complaint channel, with access or linkage to the operator's ODR. The examples are alternatives, not a requirement to offer every channel."},
+        "RBI-DEMO-2 Annex §5.2": {"in_app_lodging": "Third-party providers on mobile systems such as UPI must accept complaints in the same app used to pay and integrate that facility with ODR."},
+        "RBI-DEMO-2 Annex §5.3": {"minimal_input": "Make filing simple and ask for only essential information.", "auto_fetch": "Provide for automatic retrieval of full details from the customer's input.", "confidentiality": "Protect data confidentiality when designing input and retrieval parameters."},
+        "RBI-DEMO-2 Annex §5.4": {"reference": "Assign a unique case reference after filing.", "tracking": "Let customers track the case using that reference."}
+      },
+      "negatives": {"RBI-DEMO-2 §1": "Recalls prior announcement.", "RBI-DEMO-2 §4": "Possible future extension and optional customer recourse, not an instruction to an operator.", "RBI-DEMO-2 §5": "Statutory authority.", "RBI-DEMO-2 Annex §1.1": "Addressees only."}
+    },
+    "RBI-DEMO-3": {
+      "pdf_sha256": "0aa00264367cbb0f28d40cf1278d5673bbba49b53b4448202d37e69deac6f3f0",
+      "positives": {
+        "RBI-DEMO-3 §2": {"return_originals": "Within 30 days of full repayment or settlement return all original property documents.", "clear_charges": "Within the same period remove registered charges."},
+        "RBI-DEMO-3 §3": {"collection_choice": "Let the borrower choose the servicing branch or another office of the entity where the originals are available."},
+        "RBI-DEMO-3 §4": {"sanction_letters": "In sanction letters issued on or after the effective date, state when and where originals will be returned."},
+        "RBI-DEMO-3 §5": {"heir_procedure": "Maintain a procedure for returning originals to legal heirs on death of the sole or joint borrowers.", "publish_procedure": "Display it on the entity's website."},
+        "RBI-DEMO-3 §6": {"delay_reasons": "Explain to the borrower a delay beyond 30 days after payoff/settlement in returning originals or filing charge satisfaction.", "daily_compensation": "When the entity caused the delay, pay the borrower INR 5,000 for each day of delay."},
+        "RBI-DEMO-3 §7": {"replacement_help": "Assist the borrower to obtain duplicates or certified copies of lost or damaged originals, including partial loss.", "replacement_costs": "The entity must bear the replacement costs in addition to applicable delay compensation.", "extended_penalty_clock": "Allow 30 additional days for replacement; calculate the delay penalty after 60 days in total."},
+        "RBI-DEMO-3 §8": {"preserve_other_remedies": "Treat compensation as non-exclusive: preserve the borrower's right to additional compensation under applicable law."}
+      },
+      "negatives": {"RBI-DEMO-3 §1": "Historical recap of earlier fair-practices rules and rationale for these directions.", "RBI-DEMO-3 §9": "Applicability by document-release due date (December 1, 2023 onward); use as context for the substantive duties.", "RBI-DEMO-3 §10": "Statutory authority."}
+    }
+  }
+}

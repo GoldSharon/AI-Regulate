@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.cache/
+qa-output/
+test-results/
+.env*
+!.env.example

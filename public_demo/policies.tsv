@@ -1,0 +1,7 @@
+policy_id	title	procedure
+P-101	Retail card authorisation	The terminal rules engine requests a second factor for contactless purchases above INR 2,000. Card Operations publishes threshold changes with the corresponding activation date. Customers can choose to insert their card instead of tapping.
+P-201	Payment dispute intake	Customers can report a failed transfer through a branch or the complaints portal. Staff create an issuer case manually. The portal displays its status, but the mobile payment app does not accept complaints.
+P-202	Payment network dispute service	Payment Network Operations enrols issuer participants in the shared case platform after launch. Disputes are reviewed daily; handling time and reversals are reconciled against scheme rules.
+P-301	Return of secured loan originals	After a personal loan closes, the servicing branch schedules collection of the original collateral documents within 45 days and asks the registry team to clear the lien. The branch records delivery. Collections away from the servicing branch require a manager exception.
+P-302	Collateral exceptions and complaints	The lending complaints desk writes to customers about delayed releases. Staff escalate lost collateral files for replacement and request approval of replacement expenses and any compensation on a case-by-case basis.
+P-303	Sanction letters and estate claims	Lending Administration maintains the sanction letter template and the branch guide for releasing documents to verified legal heirs. The guide is on the staff intranet only.

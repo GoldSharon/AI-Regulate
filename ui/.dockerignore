@@ -1,0 +1,7 @@
+node_modules
+dist
+.cache
+.env*
+qa-output
+test-results
+tests

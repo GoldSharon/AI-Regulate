@@ -1,0 +1,14 @@
+services:
+  agents:
+    networks: [default, langwatch]
+    environment: &local_export
+      LANGWATCH_OTLP_ENDPOINT: http://k3d-langwatch-serverlb:30560/api/otel/v1/traces
+      LANGWATCH_API_KEY: ${LANGWATCH_API_KEY:?Set the local Clausework LangWatch project key}
+  worker:
+    networks: [default, langwatch]
+    environment: *local_export
+
+networks:
+  langwatch:
+    external: true
+    name: k3d-langwatch

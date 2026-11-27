@@ -1,0 +1,78 @@
+{
+  "fixture": "Fictional officer answer key; evaluation only", "version": 1, "as_of": "2026-04-10",
+  "scope": "External duties are assessed against documented procedures, not account activity. Owners are internal control owners, not persons named by the circulars. Fixed remediation dates, incidents and officer decisions are not evidenced.",
+  "obligations": [
+    {
+      "id": "weekly-review", "action": "Review active supplier accounts", "source_refs": ["DEMO-VA-01 §4.2"],
+      "effective_from": "2026-02-01", "effective_until_exclusive": null,
+      "deadline": {"kind": "cadence", "frequency": "weekly", "specified_weekday": null},
+      "mapping": {"policy_ref": "P-17", "control_ref": "C-17", "system": "IAM", "owner": "Identity Operations"},
+      "design_assessment": "matches_documented_cadence"
+    },
+    {
+      "id": "removal-7d", "action": "Remove supplier access", "source_refs": ["DEMO-VA-01 §4.2"],
+      "effective_from": "2026-02-01", "effective_until_exclusive": "2026-03-01",
+      "deadline": {"kind": "elapsed", "trigger": "vendor_contract_ends", "duration": "P7D", "hours": 168},
+      "mapping": {"policy_ref": "P-17", "control_ref": "C-17", "system": "IAM", "owner": "Identity Operations"},
+      "design_assessment": "matches_documented_deadline"
+    },
+    {
+      "id": "removal-24h", "action": "Remove supplier access", "source_refs": ["DEMO-VA-02 §2.1", "DEMO-VA-01 §4.2"],
+      "effective_from": "2026-03-01", "effective_until_exclusive": null,
+      "deadline": {"kind": "elapsed", "trigger": "vendor_contract_ends", "duration": "PT24H", "hours": 24},
+      "mapping": {"policy_ref": "P-17", "control_ref": "C-17", "system": "IAM", "owner": "Identity Operations"},
+      "design_assessment": "potential_procedure_gap", "reason": "The next weekly run cannot guarantee removal within 24 hours. The evidence does not establish a late removal.",
+      "proposed_action": "Ask Identity Operations to design a termination-triggered removal and retain the IAM batch log and weekly review. Route the change for officer review.", "remediation_due_on": null
+    },
+    {
+      "id": "monthly-notice", "action": "Publish service-desk hours on the vendor bulletin board", "source_refs": ["DEMO-VA-01 §6.1"],
+      "effective_from": "2026-02-01", "effective_until_exclusive": "2026-04-01",
+      "deadline": {"kind": "cadence", "frequency": "monthly", "calendar_day": 1, "specified_time": null},
+      "mapping": {"policy_ref": "P-31", "control_ref": "C-31", "system": "Vendor Bulletin Board", "owner": "Service Communications"},
+      "design_assessment": "matches_documented_cadence_while_external_duty_active"
+    }
+  ],
+  "lifecycle": [
+    {
+      "source_ref": "DEMO-VA-02 §2.1", "target_ref": "DEMO-VA-01 §4.2", "relation": "amends_in_part", "issued": "2026-02-16", "effective": "2026-03-01",
+      "ends": ["removal-7d"], "starts": ["removal-24h"], "unchanged": ["weekly-review", "monthly-notice"],
+      "applies_by": "date of termination, not issue date, ticket date or due date"
+    },
+    {
+      "source_ref": "DEMO-VA-03 §1.1", "target_ref": "DEMO-VA-01 §6.1", "relation": "withdraws_in_full", "issued": "2026-03-18", "effective": "2026-04-01",
+      "ends": ["monthly-notice"], "starts": [], "unchanged": ["weekly-review", "removal-24h"],
+      "first_notice_not_required": "2026-04-01", "replacement": null, "internal_procedure_still_documented_refs": ["P-31", "C-31"]
+    }
+  ],
+  "snapshots": [
+    {"as_of": "2026-01-31", "issued_circulars": ["DEMO-VA-01"], "in_force": []},
+    {"as_of": "2026-02-01", "issued_circulars": ["DEMO-VA-01"], "in_force": ["weekly-review", "removal-7d", "monthly-notice"]},
+    {"as_of": "2026-02-28", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02"], "in_force": ["weekly-review", "removal-7d", "monthly-notice"]},
+    {"as_of": "2026-03-01", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02"], "in_force": ["weekly-review", "removal-24h", "monthly-notice"]},
+    {"as_of": "2026-03-18", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02", "DEMO-VA-03"], "in_force": ["weekly-review", "removal-24h", "monthly-notice"]},
+    {"as_of": "2026-03-31", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02", "DEMO-VA-03"], "in_force": ["weekly-review", "removal-24h", "monthly-notice"]},
+    {"as_of": "2026-04-01", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02", "DEMO-VA-03"], "in_force": ["weekly-review", "removal-24h"]},
+    {"as_of": "2026-04-10", "issued_circulars": ["DEMO-VA-01", "DEMO-VA-02", "DEMO-VA-03"], "in_force": ["weekly-review", "removal-24h"]}
+  ],
+  "illustrative_events_not_records": [
+    {"termination_at": "2026-02-28T10:00:00Z", "obligation": "removal-7d", "due_by": "2026-03-07T10:00:00Z"},
+    {"termination_at": "2026-03-01T10:00:00Z", "obligation": "removal-24h", "due_by": "2026-03-02T10:00:00Z"}
+  ],
+  "notice_examples": [
+    {"notice_date": "2026-03-01", "externally_due": true, "internal_procedure_calls_for_post": true},
+    {"notice_date": "2026-04-01", "externally_due": false, "internal_procedure_calls_for_post": true}
+  ],
+  "policy_qa": {
+    "as_of": "2026-04-10", "question": "May a redacted customer ticket excerpt be pasted into Mossquill Desk?", "expected_answer": "No. Removing names does not make ticket text fully invented.",
+    "approved_answer_refs": ["P-24", "DEMO-HB-01 §9.1"], "excluded_answer_refs": ["DEMO-P24 §1"],
+    "mapping": {"policy_ref": "P-24", "control_ref": "C-24", "system": "Mossquill Desk", "owner": "Workspace Stewardship"},
+    "out_of_scope": "If no approved policy covers another tool, refer the question to the policy owner; do not infer permission."
+  },
+  "schema_discovery": {
+    "as_of": "2026-04-09", "basis": "schema only; zero rows in both tables",
+    "tables": [
+      {"ref": "main.customer_contacts", "row_count": 0, "contact_candidates": ["contact_email", "contact_phone"], "possible_identifier_needs_context": ["customer_ref"]},
+      {"ref": "main.service_catalog", "row_count": 0, "configuration_fields": ["service_code", "retention_days", "is_enabled"]}
+    ]
+  }
+}

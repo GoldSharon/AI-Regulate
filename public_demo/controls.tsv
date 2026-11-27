@@ -1,0 +1,7 @@
+control_id	policy_id	control_name	system	owner	procedure
+C-101	P-101	Contactless authorisation rule	POS Switch	Card Operations	Test the configured contactless limit and verify the contact-mode option before promoting a terminal rule.
+C-201	P-201	Customer case intake	Claims Portal	Disputes Operations	Create and track a case using the customer reference and reconcile branch complaints to portal tickets.
+C-202	P-202	Network dispute routing	Switch Case Hub	Payment Network Operations	Provision participant access and reconcile unresolved network cases against the settlement exception queue.
+C-301	P-301	Collateral release queue	Loan Vault	Collateral Operations	Review paid-off accounts, dispatch originals to the servicing branch and reconcile registry releases.
+C-302	P-302	Late release exceptions	Remediation Ledger	Lending Complaints	Log delay notices, replacement expenses and approved customer payments for each late or missing file.
+C-303	P-303	Loan documentation review	Document Library	Lending Administration	Review sanction letter templates and the legal-heir checklist at each scheduled publication.

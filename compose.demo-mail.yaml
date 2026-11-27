@@ -1,0 +1,68 @@
+services:
+  ui:
+    environment:
+      UPLOAD_INBOX_PORT: ${UPLOAD_INBOX_PORT:-8026}
+  api:
+    environment:
+      UPLOAD_INBOX_PORT: ${UPLOAD_INBOX_PORT:-8026}
+      DEMO_REVIEW_REPLIES: '1'
+      DEMO_MAILBOX_SIGNOFF: '1'
+  upload-inbox:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    command: ["--smtp", "127.0.0.1:1025", "--smtp-disable-rdns", "--allowed-hosts", "localhost,127.0.0.1", "--database", "/data/inbox.db", "--label", "Clausework department uploads"]
+    ports:
+      - "127.0.0.1:${UPLOAD_INBOX_PORT:-8026}:8027"
+    volumes:
+      - upload-mail:/data
+    restart: unless-stopped
+  upload-inbox-ui:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    network_mode: service:upload-inbox
+    depends_on:
+      upload-inbox: {condition: service_healthy, restart: true}
+    environment:
+      LAB_UI_PORT: ${LAB_UI_PORT:-8790}
+      NGINX_ENVSUBST_FILTER: ^LAB_UI_PORT$
+    volumes:
+      - ./mailpit-ui/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./mailpit-ui/inbox.js:/usr/share/nginx/html/clausework-inbox.js:ro
+    restart: unless-stopped
+  upload-mailer:
+    build: .
+    command: [python, -m, lab.upload_mail]
+    network_mode: service:upload-inbox
+    depends_on:
+      db: {condition: service_healthy}
+      upload-inbox: {condition: service_healthy, restart: true}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://lab:${LAB_DB_PASSWORD:?set LAB_DB_PASSWORD}@db/clausework_lab
+      SMTP_HOST: "127.0.0.1"
+      SMTP_PORT: "1025"
+      SMTP_SECURITY: local
+      SMTP_FROM: clausework-intake@example.test
+      DEMO_REVIEW_REPLIES: '1'
+      TICKET_APP_URL: http://127.0.0.1:${LAB_UI_PORT:-8790}
+  demo-inbox:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    command: ["--smtp", "127.0.0.1:1025", "--smtp-disable-rdns", "--allowed-hosts", "localhost,127.0.0.1", "--database", "/data/inbox.db", "--label", "Clausework demo — local capture only"]
+    ports:
+      - "127.0.0.1:${DEMO_INBOX_PORT:-8025}:8025"
+    volumes:
+      - demo-mail:/data
+    restart: unless-stopped
+  mailer:
+    network_mode: service:demo-inbox
+    depends_on:
+      demo-inbox: {condition: service_healthy, restart: true}
+    environment:
+      SMTP_HOST: "127.0.0.1"
+      SMTP_PORT: "1025"
+      SMTP_SECURITY: local
+      SMTP_FROM: clausework-alerts@example.test
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      TICKET_APP_URL: http://127.0.0.1:${LAB_UI_PORT:-8790}
+volumes:
+  demo-mail:
+  upload-mail:

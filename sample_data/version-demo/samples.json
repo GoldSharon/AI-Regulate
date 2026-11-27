@@ -1,0 +1,25 @@
+[
+  {
+    "file": "Collateral-Release-V1.pdf",
+    "title": "Collateral release notice | V1",
+    "department": "RBI",
+    "issued": "2026-10-01",
+    "intro": "CW-CR-07 / V1. Original issue. Effective 1 October 2026 for personal loans repaid in full on or after that date.",
+    "clauses": [
+      "The servicing branch must schedule collection of the original collateral documents within 45 calendar days after the borrower repays the personal loan in full.",
+      "The servicing branch must record the date it hands the original documents to the borrower."
+    ]
+  },
+  {
+    "file": "Collateral-Release-V2.pdf",
+    "title": "Collateral release notice | V2",
+    "department": "RBI",
+    "issued": "2026-11-15",
+    "intro": "CW-CR-07 / V2. Revised issue. For personal loans repaid in full on or after 15 November 2026, this version replaces V1 clause 1, retains clause 2 and adds clause 3. V1 continues to apply to earlier repayments within its original scope.",
+    "clauses": [
+      "The servicing branch must schedule collection of the original collateral documents within 15 calendar days after the borrower repays the personal loan in full.",
+      "The servicing branch must record the date it hands the original documents to the borrower.",
+      "If collection has not been scheduled by the deadline in clause 1, Collateral Operations must open an overdue case in Loan Vault within two business days after that deadline."
+    ]
+  }
+]

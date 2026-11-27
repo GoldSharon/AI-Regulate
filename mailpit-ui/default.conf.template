@@ -1,0 +1,35 @@
+map $http_upgrade $mail_connection {
+    default upgrade;
+    '' close;
+}
+map $upstream_http_content_security_policy $inbox_policy {
+    default $upstream_http_content_security_policy;
+    "~^(?<before>.*frame-src 'self')(?<after>;.*)$" "$before http://127.0.0.1:${LAB_UI_PORT}$after";
+}
+server {
+    listen 8027;
+    server_name localhost 127.0.0.1;
+    if ($host !~ ^(127\.0\.0\.1|localhost)$) { return 403; }
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $mail_connection;
+    proxy_set_header Accept-Encoding "";
+    client_max_body_size 50m;
+    location = /clausework-inbox.js {
+        root /usr/share/nginx/html;
+        add_header Cache-Control no-store;
+    }
+    location ~ ^/(|view/[A-Za-z0-9]+/?|search/?)$ {
+        proxy_pass http://127.0.0.1:8025;
+        proxy_hide_header Content-Security-Policy;
+        add_header Content-Security-Policy $inbox_policy always;
+        add_header Cache-Control no-store;
+        sub_filter '<script src="/dist/app.js?' '<script data-officer-origin="http://127.0.0.1:${LAB_UI_PORT}" src="/clausework-inbox.js?';
+    }
+    location / {
+        proxy_pass http://127.0.0.1:8025;
+        proxy_read_timeout 1h;
+        proxy_buffering off;
+    }
+}

@@ -1,0 +1,1 @@
+"""Isolated Clausework investigation lab."""

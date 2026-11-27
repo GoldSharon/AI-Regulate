@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-27T17:39:30.439806+00:00",
+  "snapshot_sha256": "826f62c6464d97864def687e92bfad89e10e7dde8b2ae88e0de7b2cdd588676c",
+  "benchmark": {
+    "RBI-DEMO-1": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "unclear_ids": [],
+      "fingerprint": "85277bbe838167896677d1e302dc31e6ea9ead74513ceaddec3f4e476ca66866",
+      "source_units": 4,
+      "extracted_duties": 3,
+      "unmapped_duties": [
+        "RBI-DEMO-1 \u00a73/d2"
+      ],
+      "drafts": 2,
+      "resolved_citations": 9,
+      "ragas_before_officer_edits": [
+        1.0
+      ],
+      "unscored_drafts": 1
+    },
+    "RBI-DEMO-2": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_ids": [],
+      "false_negative_ids": [],
+      "unclear_ids": [],
+      "fingerprint": "eed513ee748d136b3a9eee0907ffae2a0e63cc3b859f9f164fdc33078df59501",
+      "source_units": 15,
+      "extracted_duties": 20,
+      "unmapped_duties": [
+        "RBI-DEMO-2 Annex \u00a75.3/d1"
+      ],
+      "drafts": 19,
+      "resolved_citations": 99,
+      "ragas_before_officer_edits": [
+        0.16666666666666666
+      ],
+      "unscored_drafts": 18
+    },
+    "RBI-DEMO-3": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "false_positive_ids": [
+        "RBI-DEMO-3 \u00a71"
+      ],
+      "false_negative_ids": [
+        "RBI-DEMO-3 \u00a78"
+      ],
+      "unclear_ids": [],
+      "fingerprint": "f53eeb08e5efba0319596b79a7fbe0dd62853448541fde8f7ea610ca3f85ebde",
+      "source_units": 10,
+      "extracted_duties": 13,
+      "unmapped_duties": [
+        "RBI-DEMO-3 \u00a75/d1"
+      ],
+      "drafts": 12,
+      "resolved_citations": 51,
+      "ragas_before_officer_edits": [
+        0.2
+      ],
+      "unscored_drafts": 11
+    }
+  },
+  "micro": {
+    "tp": 18,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.9473684210526315,
+    "recall": 0.9473684210526315
+  },
+  "tasks": 1
+}
