@@ -2,7 +2,7 @@
 
 **When a circular changes, which internal control needs to change, who owns it, and can an officer verify why?** Clausework takes an incoming rule from a PDF or regulator website, compares its obligations with approved policies and controls, and drafts a cited action for the responsible owner. The agents investigate. **Only an officer signs off.**
 
-**[Open the judge demo →](https://goldsharon.github.io/AI-Regulate/)** · **[Explore three LangWatch traces](https://goldsharon.github.io/AI-Regulate/observability.html)** · [Browse all screenshots on GitHub](docs/GALLERY.md) · [Run the full app locally](#run-the-full-app)
+**[Open the judge demo →](https://goldsharon.github.io/AI-Regulate/)** · [Three-agent architecture](https://goldsharon.github.io/AI-Regulate/observability.html#architecture) · [LangWatch: retrieved chunks and scores](https://goldsharon.github.io/AI-Regulate/observability.html#retrieval) · [Screenshot gallery](docs/GALLERY.md) · [Run locally](#run-the-full-app)
 
 The public demo is a navigable, read-only capture of the working product. No login, API key or model spend is needed. Uploads, live model calls and officer decisions run in the local app, not on the public site.
 
@@ -23,17 +23,9 @@ The public demo is a navigable, read-only capture of the working product. No log
 
 The host makes coverage mandatory: every enumerated source passage gets a disposition. The **investigator** then chooses its next evidence step—search again, open a passage, traverse a graph edge, or abstain. PostgreSQL holds both the **pgvector semantic index** and the **graph of document, policy, control, system and owner relationships**. A separate judge context reopens the pinned sources. A model-generated quote that cannot be resolved verbatim cannot become a verified finding. The investigator and judge can use the same model deployment; they are not independent model families.
 
-```mermaid
-flowchart LR
-  A[PDF or monitored regulator site] --> B[Versioned source and clause inventory]
-  B --> C[Investigator: extract and map duties]
-  C <--> D[Semantic search and policy/control graph]
-  C --> E[Reopen sources and check quotations]
-  E --> F[Draft: actor, deadline, severity and action]
-  F --> G{Officer decision}
-  G -->|Approve actionable finding| H[Owner ticket and eligible alert]
-  G -->|Edit or reject| I[Versioned decision and rationale]
-```
+[![Three agent lanes: regulatory investigation, approved-policy Q&A and schema discovery; a shared observability layer and an officer-only sign-off boundary](docs/judge/screens/architecture.png)](https://goldsharon.github.io/AI-Regulate/observability.html#architecture)
+
+Two things are **hybrid** here. First, deterministic code inventories every clause, verifies quotes and enforces sign-off; the model chooses its next investigative tool. Second, the investigator ranks internal passages using vector similarity **and** keyword matching, then follows explicit graph edges to check relationships. Employee Q&A opens clauses directly from an approved catalogue; discovery reads schema metadata. Neither is a vector search over customer data. [Architecture and data-flow diagram](ARCHITECTURE.md)
 
 | Employee Q&A | Personal-data discovery | Officer workflow |
 |---|---|---|
@@ -51,6 +43,18 @@ The trace explorer is **our read-only rendering of LangWatch API results**, not 
 | [Regulatory investigator](https://goldsharon.github.io/AI-Regulate/observability.html#regulatory) | Both findings had verified citations. Sampled Ragas faithfulness: **0.57**; the second finding was **unscored**. | Exact provenance is not proof that the interpretation is sound. A skipped evaluation is not zero. |
 | [Employee Q&A](https://goldsharon.github.io/AI-Regulate/observability.html#employee) | Citation verified; Ragas faithfulness **1.00**; DeepEval answer relevancy **1.00**. | One grounded response to a sample question, not an accuracy claim for the whole assistant. |
 | [Personal-data discovery](https://goldsharon.github.io/AI-Regulate/observability.html#discovery) | Flagged-field precision **1.00**, recall **1.00** on the labelled claims sample. | Deterministic comparison against known sample labels, not a guarantee on unseen databases. |
+
+## How do we know it is good?
+
+**1. Did retrieval find the right evidence?** We ran three natural-language queries and one keyword control through the same SQL and embedding deployment as the regulatory investigator. Each had two pre-labelled relevant passages. Across four queries, **Precision@3 = 0.67** (8 of 12 returned slots relevant), **Recall@3 = 1.00** (all 8 expected hits found) and **MRR@3 = 1.00** (a relevant passage ranked first each time). This is a tiny fictional benchmark with repeated topics, not a production accuracy estimate.
+
+[![Supplier-access query: ranked handbook and control chunks, a bulletin distractor, and the three retrieval metrics read back from LangWatch](docs/judge/screens/retrieval.png)](https://goldsharon.github.io/AI-Regulate/observability.html#query-access)
+
+**What to point at:** In the [supplier-access trace](https://goldsharon.github.io/AI-Regulate/observability.html#query-access), `P-17` contains the actual seven-day handbook rule, `C-17` identifies Identity Operations’ weekly control, and `P-31` is about bulletin notices. The system shows the distractor instead of hiding it. In the [keyword control](https://goldsharon.github.io/AI-Regulate/observability.html#query-keywords), inspect both vector and keyword ranks. A fusion score orders candidates; **it is not a trust score**. [Read the LangWatch-generated digest excerpt](docs/judge/screens/langwatch-digest.png) · [Inspect the exact returned data](docs/judge/retrieval-receipts.json) · [Reproduce the benchmark](verification/RETRIEVAL.md).
+
+**2. Does the evidence support the answer?** For grounded employee answers the advisory score is the lower of Ragas faithfulness and DeepEval answer relevancy, after exact citation verification. Regulatory findings use sampled faithfulness; discovery uses the lower of precision and recall on its labelled fixture. If a required score is unavailable the composite stays **unscored**, not zero. A **0.80** review threshold is an uncalibrated triage rule for judged text, not an 80% probability of legal correctness. A reviewer can reject a high-scoring finding.
+
+**3. Did we miss any obligations?** A retrieval hit or an excellent answer score says nothing about a skipped clause. The separate three-circular benchmark below measures misses as well as correct detections.
 
 ## What we verified on real circulars
 

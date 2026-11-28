@@ -63,6 +63,18 @@ class Retrieval:
                                 (self.scope, node, node)).fetchall()
 
     def search(self, query):
+        return [{key: hit[key] for key in ('id', 'document', 'locator')} for hit in self.search_ranked(query)]
+
+    def search_ranked(self, query):
+        with span('retrieval.hybrid_search', kind='rag') as current:
+            rows = self._rank(query)
+            current.set_attribute('app.retrieval.candidates', len(rows))
+            current.set_attribute('app.retrieval.method', 'rrf-60')
+            return [{**{key: self.corpus.records[row['id']][key] for key in ('id', 'document', 'locator')},
+                     'semantic_rank': row['semantic_rank'], 'keyword_rank': row['keyword_rank'],
+                     'rrf': float(row['rrf'])} for row in rows]
+
+    def _rank(self, query):
         self.prepare()
         records = [record for record in self.corpus.records.values() if record['kind'] != 'circular']
         with connect() as conn:
@@ -75,12 +87,12 @@ class Retrieval:
                                    [(self.scope, row['id'], row['text'], vector) for row, vector in zip(missing, vectors)])
         query_vector = self.embed([query])[0]
         with connect() as conn:
-            rows = conn.execute('''WITH ranked AS (SELECT id,
+            return conn.execute('''WITH ranked AS (SELECT id,
                 row_number() OVER (ORDER BY embedding <=> %s::vector,id) AS semantic_rank,
                 ts_rank_cd(to_tsvector('english',passage),plainto_tsquery('english',%s)) AS lexical
                 FROM lab_passages WHERE scope=%s), fused AS (SELECT *,
                 rank() OVER (ORDER BY lexical DESC) AS keyword_rank FROM ranked)
-                SELECT id FROM fused ORDER BY 1.0/(60+semantic_rank) +
-                CASE WHEN lexical>0 THEN 1.0/(60+keyword_rank) ELSE 0 END DESC, id LIMIT 5''',
+                SELECT id, semantic_rank, CASE WHEN lexical>0 THEN keyword_rank END AS keyword_rank,
+                1.0/(60+semantic_rank) + CASE WHEN lexical>0 THEN 1.0/(60+keyword_rank) ELSE 0 END AS rrf
+                FROM fused ORDER BY rrf DESC, id LIMIT 5''',
                                 (query_vector, query, self.scope)).fetchall()
-        return [{key: self.corpus.records[row['id']][key] for key in ('id', 'document', 'locator')} for row in rows]

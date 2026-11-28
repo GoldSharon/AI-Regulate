@@ -54,15 +54,19 @@ def configure(service='clausework-lab.worker'):
 
 
 def emit_scores(current, quality, run_id, scope='policy'):
-    context = current.get_span_context()
-    if not context.is_valid:
-        return
-    trace_id = format(context.trace_id, '032x')
     current.set_attribute('app.quality.status', quality['status'])
     scores = {key: item['score'] for key, item in quality['metrics'].items()}
     scores[scope+'.advisory'] = quality['score']
     if quality.get('citation_valid') is not None:
         scores[scope+'.citation_verified'] = float(quality['citation_valid'])
+    emit_metrics(current, scores, run_id)
+
+
+def emit_metrics(current, scores, run_id):
+    context = current.get_span_context()
+    if not context.is_valid:
+        return
+    trace_id = format(context.trace_id, '032x')
     fuse = _langfuse()
     for name, value in scores.items():
         identifier = str(uuid5(NAMESPACE_URL, run_id+':'+name))
@@ -86,7 +90,7 @@ def emit_scores(current, quality, run_id, scope='policy'):
 def span(name, *, kind=None, **attributes):
     if kind:
         attributes['langwatch.span.type'] = kind
-        attributes['langfuse.observation.type'] = {'llm': 'generation', 'evaluation': 'evaluator'}.get(kind, kind)
+        attributes['langfuse.observation.type'] = {'llm': 'generation', 'evaluation': 'evaluator', 'rag': 'retriever'}.get(kind, kind)
     with trace.get_tracer('clausework.lab').start_as_current_span(
             name, attributes=attributes, record_exception=False, set_status_on_exception=False) as current:
         try:

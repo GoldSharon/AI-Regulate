@@ -144,6 +144,8 @@ For grounded answers the host reopens the approved source and compares the quote
 
 ### Agent traces and evaluations
 
+Application traces below omit source content. For a **separate, explicitly opt-in** retrieval trace containing actual text, see the [synthetic retrieval benchmark](verification/RETRIEVAL.md). It accepts only a pinned, public fixture and fixed questions; it never exports uploaded circulars, employee conversations or database rows.
+
 | Trace to search for | Evaluations attached to the trace |
 | --- | --- |
 | `policy.answer` (Employee Q&A) | Verified approved-source citation, Ragas faithfulness and DeepEval answer relevancy for grounded answers. Referrals are not scored. |

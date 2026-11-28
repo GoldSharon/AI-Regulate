@@ -1,0 +1,182 @@
+{
+  "pack_sha256": "0576017df1382c8d7ed4ba0410ee666e8743726cc2084e7845eed10234d214b0",
+  "k": 3,
+  "runs": [
+    {
+      "case": "access",
+      "trace_id": "21944f689fe004338360623249a8e599",
+      "question": "How quickly is a supplier login disabled after their contract ends, and who runs the control?",
+      "expected": [
+        "P-17",
+        "C-17"
+      ],
+      "chunks": [
+        {
+          "id": "P-17",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §8 · P-17 · Supplier access",
+          "text": "Identity Operations reviews active supplier accounts in IAM weekly. When a vendor contract ends, the team removes the supplier's IAM access in the next weekly run, within 7 days after vendor termination. There is no separate termination-triggered run. Record the removal in the IAM batch log. The control register identifies this procedure as C-17.",
+          "rrf": 0.01639344,
+          "semantic_rank": 1,
+          "keyword_rank": null
+        },
+        {
+          "id": "C-17",
+          "document": "DEMO-CR-01",
+          "locator": "Controls!A2:F2",
+          "text": "C-17\tP-17\tSupplier access removal\tIAM\tIdentity Operations\tReview active accounts and remove terminated suppliers in the weekly run.",
+          "rrf": 0.01612903,
+          "semantic_rank": 2,
+          "keyword_rank": null
+        },
+        {
+          "id": "P-31",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §10 · P-31 · Bulletin notices",
+          "text": "On the first calendar day of each month, Service Communications posts the service-desk hours on the vendor bulletin board. Record the publication date in the bulletin archive. This procedure concerns notices, not supplier account access.",
+          "rrf": 0.01587302,
+          "semantic_rank": 3,
+          "keyword_rank": null
+        }
+      ],
+      "metrics": {
+        "retrieval.precision_at_3": 0.6666666666666666,
+        "retrieval.recall_at_3": 1,
+        "retrieval.reciprocal_rank_at_3": 1
+      },
+      "started_utc": "2026-11-28T10:50:15.071000+00:00"
+    },
+    {
+      "case": "workspace",
+      "trace_id": "faf0ce20053256cd289ce9df0416ec6e",
+      "question": "Can our support team paste a real customer ticket into Mossquill Desk if names are removed?",
+      "expected": [
+        "P-24",
+        "C-24"
+      ],
+      "chunks": [
+        {
+          "id": "P-24",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §9 · P-24 · Customer data in Mossquill Desk",
+          "text": "Do not enter, upload or store customer data in Mossquill Desk. This includes customer names, contact details and ticket text, even when names have been removed. Only fully invented examples that were not derived from customer records may be used. If the origin of an example is unclear, do not upload it; ask the workspace steward.",
+          "rrf": 0.01639344,
+          "semantic_rank": 1,
+          "keyword_rank": null
+        },
+        {
+          "id": "C-24",
+          "document": "DEMO-CR-01",
+          "locator": "Controls!A3:F3",
+          "text": "C-24\tP-24\tWorkspace input check\tMossquill Desk\tWorkspace Stewardship\tAllow only fully invented examples; exclude customer-derived material.",
+          "rrf": 0.01612903,
+          "semantic_rank": 2,
+          "keyword_rank": null
+        },
+        {
+          "id": "C-17",
+          "document": "DEMO-CR-01",
+          "locator": "Controls!A2:F2",
+          "text": "C-17\tP-17\tSupplier access removal\tIAM\tIdentity Operations\tReview active accounts and remove terminated suppliers in the weekly run.",
+          "rrf": 0.01587302,
+          "semantic_rank": 3,
+          "keyword_rank": null
+        }
+      ],
+      "metrics": {
+        "retrieval.precision_at_3": 0.6666666666666666,
+        "retrieval.recall_at_3": 1,
+        "retrieval.reciprocal_rank_at_3": 1
+      },
+      "started_utc": "2026-11-28T10:50:16.618000+00:00"
+    },
+    {
+      "case": "notices",
+      "trace_id": "83b53de29f9043b8bb7229cbd5f5cdec",
+      "question": "Where do staff publish monthly service hours and record the publication date?",
+      "expected": [
+        "P-31",
+        "C-31"
+      ],
+      "chunks": [
+        {
+          "id": "P-31",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §10 · P-31 · Bulletin notices",
+          "text": "On the first calendar day of each month, Service Communications posts the service-desk hours on the vendor bulletin board. Record the publication date in the bulletin archive. This procedure concerns notices, not supplier account access.",
+          "rrf": 0.01639344,
+          "semantic_rank": 1,
+          "keyword_rank": null
+        },
+        {
+          "id": "C-31",
+          "document": "DEMO-CR-01",
+          "locator": "Controls!A4:F4",
+          "text": "C-31\tP-31\tMonthly hours notice\tVendor Bulletin Board\tService Communications\tPublish service-desk hours on the first calendar day of each month.",
+          "rrf": 0.01612903,
+          "semantic_rank": 2,
+          "keyword_rank": null
+        },
+        {
+          "id": "DEMO-HB-01 §9.1",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §9.1 · Employee Q&A sources",
+          "text": "Answer employee policy questions only from approved, effective internal policy. Cite the handbook version and clause. Pending or draft proposals cannot grant an exception. If no approved policy covers the question, say so and refer it to the policy owner rather than inferring permission.",
+          "rrf": 0.01587302,
+          "semantic_rank": 3,
+          "keyword_rank": null
+        }
+      ],
+      "metrics": {
+        "retrieval.precision_at_3": 0.6666666666666666,
+        "retrieval.recall_at_3": 1,
+        "retrieval.reciprocal_rank_at_3": 1
+      },
+      "started_utc": "2026-11-28T10:50:17.099000+00:00"
+    },
+    {
+      "case": "keywords",
+      "trace_id": "7c79f67b3f6e937bf1c61b5807c102ac",
+      "question": "Supplier access removal",
+      "expected": [
+        "P-17",
+        "C-17"
+      ],
+      "chunks": [
+        {
+          "id": "C-17",
+          "document": "DEMO-CR-01",
+          "locator": "Controls!A2:F2",
+          "text": "C-17\tP-17\tSupplier access removal\tIAM\tIdentity Operations\tReview active accounts and remove terminated suppliers in the weekly run.",
+          "rrf": 0.03278689,
+          "semantic_rank": 1,
+          "keyword_rank": 1
+        },
+        {
+          "id": "P-17",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §8 · P-17 · Supplier access",
+          "text": "Identity Operations reviews active supplier accounts in IAM weekly. When a vendor contract ends, the team removes the supplier's IAM access in the next weekly run, within 7 days after vendor termination. There is no separate termination-triggered run. Record the removal in the IAM batch log. The control register identifies this procedure as C-17.",
+          "rrf": 0.03225806,
+          "semantic_rank": 2,
+          "keyword_rank": 2
+        },
+        {
+          "id": "P-31",
+          "document": "DEMO-HB-01",
+          "locator": "v1.0 §10 · P-31 · Bulletin notices",
+          "text": "On the first calendar day of each month, Service Communications posts the service-desk hours on the vendor bulletin board. Record the publication date in the bulletin archive. This procedure concerns notices, not supplier account access.",
+          "rrf": 0.01587302,
+          "semantic_rank": 3,
+          "keyword_rank": null
+        }
+      ],
+      "metrics": {
+        "retrieval.precision_at_3": 0.6666666666666666,
+        "retrieval.recall_at_3": 1,
+        "retrieval.reciprocal_rank_at_3": 1
+      },
+      "started_utc": "2026-11-28T10:50:17.541000+00:00"
+    }
+  ]
+}

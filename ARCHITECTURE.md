@@ -2,6 +2,36 @@
 
 **Goal:** show which obligations a historical publication introduced, how the mock organization documented them, and what an officer actually approved. The agent can seek evidence; it cannot decide what part of the publication to skip, sign off, publish a policy or create an owner task.
 
+## System boundary: three agents, not three autonomous approvers
+
+```mermaid
+flowchart TD
+  UI[React review and agent desk] --> API[FastAPI host]
+  Monitor[Scheduled or manual website check] --> Lead[Publication lead for intake]
+  Lead --> API
+  API -->|PDF intake| Jobs[(Postgres case queue and versioned evidence)]
+  Jobs --> INV[1 · Regulatory investigator]
+  API -->|Employee question| QA[2 · Approved-policy assistant]
+  API -->|Sample scan| PD[3 · Personal-data discovery]
+  INV <--> EV[Vector and keyword search, then graph tools]
+  QA <--> HB[Approved effective policy catalogue]
+  PD <--> DB[Read-only schema metadata]
+  INV --> Judge[Reopened evidence in a fresh judge context]
+  Judge --> Officer{Officer review}
+  Officer --> Audit[(Revision and decision log)]
+  Audit -->|Eligible approval only| Task[Owner ticket and escalation outbox]
+  QA --> Answer[Cited answer or referral]
+  PD --> Flags[Field candidates or incomplete scan]
+  INV -. spans and evaluations .-> OT[OpenTelemetry]
+  QA -. spans and evaluations .-> OT
+  PD -. spans and evaluations .-> OT
+  OT --> LW[LangWatch]
+```
+
+The monitor is a scheduler, not a fourth agent. The evidence judge is a role inside investigation, not a fourth user-facing assistant. Retrieval labels are used **only after search** in a separate verifier; benchmark runs never create cases, tickets or approvals. [See the three agent traces and the separate retrieval benchmark](https://goldsharon.github.io/AI-Regulate/observability.html).
+
+## Regulatory case life cycle
+
 ```mermaid
 flowchart LR
   Event[Publication event] --> Bytes[Pinned regulator PDF]
@@ -25,7 +55,7 @@ flowchart LR
 
 **Act.** The host opens initial semantic hits and their linked records. The investigator can rephrase a search, request other source passages, traverse policy/control/owner or amendment edges, or submit a proposal. The judge receives the claim and freshly reopened records, not the investigator conversation. The host verifies exact spans and the linked registered owner. Up to 24 duties per document enter mapping, three per group; each group gets at most four mapping turns with at most one evidence-judge call per turn. Unmapped items carry forward as officer follow-up, not as negative findings. PostgreSQL retains case receipts and decisions. The demo deploys one worker; the existing tested lease/idempotency code remains internal plumbing, not an additional service or a judging feature.
 
-**Assurance.** On the demo path **Ragas Faithfulness** measures source support for the first supported draft per case when enabled. No value means not measured or unavailable, not zero. In the offline full profile DeepEval Answer Relevancy can measure whether an answer addresses the question; it is not a correctness test. The same model family doing investigation and grading is not independent corroboration. The 0.80 cutoff is uncalibrated and advisory. A separate source-first benchmark reports clause-detection TP/FP/FN, precision and recall, with misses and unresolved duties visible beside faithfulness in the recorded replay. These reference labels were prepared before predictions, **not adjudicated by a human compliance officer**. No population accuracy estimate follows from three chosen documents.
+**Assurance.** When live judging is enabled, **Ragas Faithfulness** measures source support for the first supported draft per case. The employee assistant also uses **DeepEval Answer Relevancy**: does the answer address the question? This is not a correctness test. An offline or unavailable judge leaves its metric unscored, not zero. Using the same model family for investigation and grading is not independent corroboration. The 0.80 threshold is uncalibrated and advisory. A separate source-first benchmark reports clause-detection TP/FP/FN, precision and recall. These reference labels were prepared before predictions, **not adjudicated by a human compliance officer**. No population accuracy estimate follows from three chosen documents.
 
 **Sign-off.** Approving an actionable gap or high-severity finding inserts one local ticket in the approval transaction. For high severity, the host snapshots the configured recipients into the outbox; a separate SMTP worker can only read committed approved escalations. A severity or interpretation edit invalidates the old judge and score; the revision stays pending. Rejection creates no ticket or email. The scripted demonstration uses a named synthetic officer in a disposable database, not a regulator or a real employee.
 

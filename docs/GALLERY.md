@@ -1,8 +1,8 @@
 # Product screenshot gallery
 
-Screenshots from the running application with fictional internal data. The final image is a read-only rendering of recorded LangWatch API results. Click a screenshot to inspect it at full size.
+Product screens use fictional internal data. The observability screens render recorded LangWatch API results. Click a screenshot to inspect it at full size.
 
-[Project overview](../README.md) · [LangWatch receipts](judge/trace-receipts.json)
+[Project overview](../README.md) · [Agent trace receipts](judge/trace-receipts.json) · [Retrieval receipts](judge/retrieval-receipts.json)
 
 ## 01 · Compliance dashboard
 
@@ -100,8 +100,20 @@ The discovery agent inspects the sample claims schema, not its rows. Email, mobi
 
 [![Find potentially personal fields](judge/screens/discovery.png)](judge/screens/discovery.png)
 
-## 17 · Inspect a LangWatch trace
+## 17 · Three agents and one sign-off boundary
+
+See where each agent can choose a tool, where the host enforces coverage, and why only an officer can approve a regulatory finding.
+
+[![Three agents and one sign-off boundary](judge/screens/architecture.png)](judge/screens/architecture.png)
+
+## 18 · Inspect a LangWatch trace
 
 This read-only evidence view is rendered from LangWatch’s trace API, not a screenshot of its private admin console. It shows model calls, timings and processed versus skipped evaluations.
 
 [![Inspect a LangWatch trace](judge/screens/langwatch.png)](judge/screens/langwatch.png)
+
+## 19 · Inspect the retrieved passages and their scores
+
+Read the actual top three chunks, compare them with reference labels, and distinguish search rank from confidence in an interpretation.
+
+[![Inspect the retrieved passages and their scores](judge/screens/retrieval.png)](judge/screens/retrieval.png)

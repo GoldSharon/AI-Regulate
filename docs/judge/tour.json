@@ -15,5 +15,7 @@
   ["mailpit", "Follow through", "Mailpit approval, before confirmation", "A fictional SEBI department approver sees the finding and revision before confirming. This is a local demo mailbox, not verified personal identity or an external mail service."],
   ["employee", "Ask the agents", "Ask an employee policy question", "Can we store customer data in Mossquill Desk? The answer comes from an approved fictional handbook. The source link and expandable metrics let the employee check what supports it."],
   ["discovery", "Ask the agents", "Find potentially personal fields", "The discovery agent inspects the sample claims schema, not its rows. Email, mobile and reference fields are flagged for review; the flags are not legal determinations."],
-  ["langwatch", "Observe", "Inspect a LangWatch trace", "This read-only evidence view is rendered from LangWatch’s trace API, not a screenshot of its private admin console. It shows model calls, timings and processed versus skipped evaluations."]
+  ["architecture", "Inspect the design", "Three agents and one sign-off boundary", "See where each agent can choose a tool, where the host enforces coverage, and why only an officer can approve a regulatory finding."],
+  ["langwatch", "Observe", "Inspect a LangWatch trace", "This read-only evidence view is rendered from LangWatch’s trace API, not a screenshot of its private admin console. It shows model calls, timings and processed versus skipped evaluations."],
+  ["retrieval", "Measure", "Inspect the retrieved passages and their scores", "Read the actual top three chunks, compare them with reference labels, and distinguish search rank from confidence in an interpretation."]
 ]
