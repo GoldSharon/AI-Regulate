@@ -1,0 +1,226 @@
+{
+  "Regulatory investigation": {
+    "trace_id": "1c1f02817aab77e21f9485cc6be9d82e",
+    "started_utc": "2026-11-28T00:01:00.891000+00:00",
+    "spans": [
+      {
+        "name": "compliance.investigate",
+        "type": "agent",
+        "offset_ms": 0,
+        "duration_ms": 37580
+      },
+      {
+        "name": "agent.extraction",
+        "type": "llm",
+        "offset_ms": 2,
+        "duration_ms": 4315
+      },
+      {
+        "name": "retrieval.embed",
+        "type": "llm",
+        "offset_ms": 4354,
+        "duration_ms": 402
+      },
+      {
+        "name": "agent.mapping",
+        "type": "llm",
+        "offset_ms": 4854,
+        "duration_ms": 1803
+      },
+      {
+        "name": "agent.mapping",
+        "type": "llm",
+        "offset_ms": 6658,
+        "duration_ms": 6248
+      },
+      {
+        "name": "agent.evidence_judge",
+        "type": "llm",
+        "offset_ms": 12909,
+        "duration_ms": 4091
+      },
+      {
+        "name": "assurance.evaluate",
+        "type": "evaluation",
+        "offset_ms": 17001,
+        "duration_ms": 19549
+      },
+      {
+        "name": "assurance.evaluate",
+        "type": "evaluation",
+        "offset_ms": 36551,
+        "duration_ms": 1029
+      }
+    ],
+    "evaluations": [
+      {
+        "name": "finding.citation_verified",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "finding.citation_verified",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "finding.advisory",
+        "status": "skipped",
+        "score": null
+      },
+      {
+        "name": "ragas.faithfulness",
+        "status": "skipped",
+        "score": null
+      },
+      {
+        "name": "finding.advisory",
+        "status": "processed",
+        "score": 0.5714285714285714
+      },
+      {
+        "name": "ragas.faithfulness",
+        "status": "processed",
+        "score": 0.5714285714285714
+      },
+      {
+        "name": "Step Efficiency",
+        "status": "processed",
+        "score": 0.78
+      }
+    ]
+  },
+  "Employee Q&A": {
+    "trace_id": "b6a9328f7af5e0bec8871dbc49df97f1",
+    "started_utc": "2026-11-28T00:00:58.565000+00:00",
+    "spans": [
+      {
+        "name": "policy.answer",
+        "type": "agent",
+        "offset_ms": 0,
+        "duration_ms": 39151
+      },
+      {
+        "name": "agent.employee_policy",
+        "type": "llm",
+        "offset_ms": 59,
+        "duration_ms": 3034
+      },
+      {
+        "name": "agent.tool.open_policy",
+        "type": "tool",
+        "offset_ms": 3093,
+        "duration_ms": 0
+      },
+      {
+        "name": "agent.employee_policy",
+        "type": "llm",
+        "offset_ms": 3093,
+        "duration_ms": 1553
+      },
+      {
+        "name": "policy.evaluate",
+        "type": "evaluation",
+        "offset_ms": 4646,
+        "duration_ms": 34504
+      },
+      {
+        "name": "agent.tool.cite_policy",
+        "type": "tool",
+        "offset_ms": 4646,
+        "duration_ms": 0
+      }
+    ],
+    "evaluations": [
+      {
+        "name": "policy.citation_verified",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "ragas.faithfulness",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "deepeval.answer_relevancy",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "policy.advisory",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "Step Efficiency",
+        "status": "processed",
+        "score": 1
+      }
+    ]
+  },
+  "Personal-data discovery": {
+    "trace_id": "2dd7025a48b81fa07887d04b9ffffbe5",
+    "started_utc": "2026-11-28T00:00:58.940000+00:00",
+    "spans": [
+      {
+        "name": "discovery.scan",
+        "type": "agent",
+        "offset_ms": 0,
+        "duration_ms": 8242
+      },
+      {
+        "name": "agent.schema_discovery",
+        "type": "llm",
+        "offset_ms": 105,
+        "duration_ms": 3348
+      },
+      {
+        "name": "agent.tool.inspect_tables",
+        "type": "tool",
+        "offset_ms": 3453,
+        "duration_ms": 0
+      },
+      {
+        "name": "agent.schema_discovery",
+        "type": "llm",
+        "offset_ms": 3454,
+        "duration_ms": 1809
+      },
+      {
+        "name": "discovery.evaluate",
+        "type": "evaluation",
+        "offset_ms": 5263,
+        "duration_ms": 2979
+      },
+      {
+        "name": "agent.tool.classify",
+        "type": "tool",
+        "offset_ms": 5263,
+        "duration_ms": 0
+      }
+    ],
+    "evaluations": [
+      {
+        "name": "discovery.field_recall",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "discovery.advisory",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "discovery.field_precision",
+        "status": "processed",
+        "score": 1
+      },
+      {
+        "name": "Step Efficiency",
+        "status": "processed",
+        "score": 1
+      }
+    ]
+  }
+}
