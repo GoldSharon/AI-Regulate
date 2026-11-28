@@ -34,6 +34,10 @@ Two things are **hybrid** here. First, deterministic code inventories every clau
 
 ## LangWatch: what happened inside the model run?
 
+[![Native LangWatch trace with the supplier-access question and expanded passages from policy P-17 and control C-17](docs/judge/screens/langwatch-native-context.jpg)](docs/judge/screens/langwatch-native-context.jpg)
+
+**From the LangWatch console:** the expanded retrieval context shows the fictional handbook’s seven-day deadline (`P-17`) and the control owned by Identity Operations (`C-17`). Two of the three retrieved passages were relevant; the third was a bulletin notice. [Inspect all three passages and their scores](https://goldsharon.github.io/AI-Regulate/observability.html#query-access).
+
 [![Read-only visualization of a real LangWatch regulatory trace, including extraction, mapping, evidence judging and per-finding evaluations](docs/judge/screens/langwatch.png)](https://goldsharon.github.io/AI-Regulate/observability.html)
 
 The trace explorer is **our read-only rendering of LangWatch API results**, not a mock trace or a public admin console. We read back the trace IDs and evaluations from the intended project after ingestion. The published [JSON receipts](docs/judge/trace-receipts.json) contain span names, timing and scores—not prompts, policy text, customer rows or credentials. Langfuse can receive the same OpenTelemetry traces as an optional second destination.
