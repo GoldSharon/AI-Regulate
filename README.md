@@ -23,7 +23,7 @@ The public demo is a navigable, read-only capture of the working product. No log
 
 The host makes coverage mandatory: every enumerated source passage gets a disposition. The **investigator** then chooses its next evidence step—search again, open a passage, traverse a graph edge, or abstain. PostgreSQL holds both the **pgvector semantic index** and the **graph of document, policy, control, system and owner relationships**. A separate judge context reopens the pinned sources. A model-generated quote that cannot be resolved verbatim cannot become a verified finding. The investigator and judge can use the same model deployment; they are not independent model families.
 
-[![Three agent lanes: regulatory investigation, approved-policy Q&A and schema discovery; a shared observability layer and an officer-only sign-off boundary](docs/judge/screens/architecture.png)](https://goldsharon.github.io/AI-Regulate/observability.html#architecture)
+[![Architecture diagram showing FastAPI routing work to three agents, the regulatory officer review step and trace export to LangWatch](docs/judge/screens/architecture.png)](https://goldsharon.github.io/AI-Regulate/observability.html#architecture)
 
 Two things are **hybrid** here. First, deterministic code inventories every clause, verifies quotes and enforces sign-off; the model chooses its next investigative tool. Second, the investigator ranks internal passages using vector similarity **and** keyword matching, then follows explicit graph edges to check relationships. Employee Q&A opens clauses directly from an approved catalogue; discovery reads schema metadata. Neither is a vector search over customer data. [Architecture and data-flow diagram](ARCHITECTURE.md)
 

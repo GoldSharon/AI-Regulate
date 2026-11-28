@@ -34,14 +34,17 @@ def write_tour():
 
 
 def architecture():
-    return '''<section class="receipt" id="architecture"><p class="kicker">Architecture / three agents, bounded authority</p><h2>Who investigates? Who decides?</h2>
-    <p>FastAPI routes each event to a bounded model loop. The host chooses what evidence is eligible and which actions are permitted.</p>
+    diagram = (DOCS / 'judge/architecture.svg').read_text().strip()
+    return f'''<section class="receipt" id="architecture"><p class="kicker">System design</p><h2>Three-agent architecture diagram</h2>
+    <figure class="architecture-figure"><div class="diagram-scroll" role="region" aria-label="Scrollable system architecture diagram" tabindex="0">{diagram}</div>
+    <figcaption>Solid arrows show the workflow; dashed lines carry telemetry, not approvals. <a href="judge/architecture.svg">Open the full-size diagram</a>.</figcaption></figure>
+    <details class="architecture-details"><summary>Read the diagram as text</summary>
     <div class="lanes"><article><p class="kicker">01 · Circular arrives</p><h3>Regulatory investigator</h3><p>Enumerate every clause → extract duties → search approved policy and control passages or follow graph edges → reopen the cited sources in a fresh judge context.</p><strong>Output: pending finding or unresolved duty.</strong></article>
     <article><p class="kicker">02 · Employee asks</p><h3>Policy Q&amp;A</h3><p>Choose an approved, effective policy → open the clause → cite its exact wording. Ask for clarification or refer the employee if the evidence is insufficient.</p><strong>Output: cited answer, never an exception.</strong></article>
     <article><p class="kicker">03 · Sample scan starts</p><h3>Personal-data discovery</h3><p>Inspect read-only table and column metadata → propose field classifications → check that every column has a disposition. No customer rows are read.</p><strong>Output: candidate fields for privacy review.</strong></article></div>
     <div class="layers"><p><b>Evidence</b> · Pinned sources; PostgreSQL combines pgvector similarity and keyword ranks. A separate edge table connects policies, controls, systems and owners.</p>
     <p><b>Authority</b> · Only the officer can sign off on a regulatory finding. The host records the revision and creates any eligible ticket or alert.</p>
-    <p><b>Observability</b> · OpenTelemetry → LangWatch: agent and tool spans, durations, evaluator scores and skipped results. The monitor and fresh-context judge are not additional user-facing agents.</p></div></section>'''
+    <p><b>Observability</b> · OpenTelemetry → LangWatch: agent and tool spans, durations, evaluator scores and skipped results. The monitor and fresh-context judge are not additional user-facing agents.</p></div></details></section>'''
 
 
 def retrieval_evidence():

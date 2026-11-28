@@ -100,11 +100,11 @@ The discovery agent inspects the sample claims schema, not its rows. Email, mobi
 
 [![Find potentially personal fields](judge/screens/discovery.png)](judge/screens/discovery.png)
 
-## 17 · Three agents and one sign-off boundary
+## 17 · Three-agent architecture diagram
 
-See where each agent can choose a tool, where the host enforces coverage, and why only an officer can approve a regulatory finding.
+Follow the solid workflow arrows from intake to each agent’s output, and the dashed telemetry paths from all three agents into LangWatch.
 
-[![Three agents and one sign-off boundary](judge/screens/architecture.png)](judge/screens/architecture.png)
+[![Three-agent architecture diagram](judge/screens/architecture.png)](judge/screens/architecture.png)
 
 ## 18 · Inspect a LangWatch trace
 

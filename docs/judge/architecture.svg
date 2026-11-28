@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="cw-architecture-map" viewBox="0 0 1080 528" role="img" aria-labelledby="cw-map-title cw-map-desc">
+  <title id="cw-map-title">Clausework Lab: three-agent system architecture</title>
+  <desc id="cw-map-desc">FastAPI routes circular intake, policy questions and schema scans to separate agents. Only regulatory findings go through officer sign-off. Each agent emits OpenTelemetry spans and evaluation results to LangWatch. Solid arrows show workflow; dashed arrows show telemetry.</desc>
+  <defs>
+    <marker id="cw-flow-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#315967"/></marker>
+    <marker id="cw-trace-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#087268"/></marker>
+  </defs>
+  <style>
+    #cw-architecture-map text{font-family:system-ui,sans-serif;fill:#143749}#cw-architecture-map .label{font-size:13px;font-weight:700;letter-spacing:1.2px;fill:#38606a}#cw-architecture-map .title{font-size:22px;font-weight:700}#cw-architecture-map .line{font-size:16px}#cw-architecture-map .white{fill:#fff}#cw-architecture-map .light{fill:#cde4e7}#cw-architecture-map .flow{fill:none;stroke:#315967;stroke-width:2}#cw-architecture-map .signal{fill:none;stroke:#087268;stroke-width:2;stroke-dasharray:5 5}#cw-architecture-map .agent{fill:#edf6f5;stroke:#91b7b2}#cw-architecture-map .result{fill:#fff;stroke:#b9cbd1}
+  </style>
+  <rect width="1080" height="528" rx="12" fill="#f8fafb"/>
+  <text x="24" y="32" class="label">CLAUSEWORK LAB  /  SYSTEM ARCHITECTURE</text>
+  <g class="flow"><path d="M709 27h30" marker-end="url(#cw-flow-tip)"/></g><text x="748" y="32" class="line">Workflow</text>
+  <path d="M866 27h30" class="signal" marker-end="url(#cw-trace-tip)"/><text x="906" y="32" class="line">Trace export</text>
+  <rect x="24" y="51" width="1032" height="69" rx="8" fill="#153c4b"/>
+  <text x="44" y="80" class="title white">React workspace → FastAPI</text>
+  <text x="44" y="104" class="line light">The host routes the request and restricts which evidence and tools each agent can use.</text>
+  <g class="flow" marker-end="url(#cw-flow-tip)"><path d="M176 120v50"/><path d="M530 120v50"/><path d="M884 120v50"/></g>
+  <g class="line"><text x="188" y="151">PDF intake</text><text x="542" y="151">Employee question</text><text x="896" y="151">Sample scan</text></g>
+  <rect x="24" y="174" width="304" height="122" rx="8" class="agent"/><rect x="378" y="174" width="304" height="122" rx="8" class="agent"/><rect x="732" y="174" width="304" height="122" rx="8" class="agent"/>
+  <g transform="translate(42 198)"><text class="label">AGENT 01</text><text y="31" class="title">Regulatory investigator</text><text y="59" class="line">Clause inventory → duty extraction</text><text y="83" class="line">pgvector + keywords + graph edges</text></g>
+  <g transform="translate(396 198)"><text class="label">AGENT 02</text><text y="31" class="title">Employee policy Q&amp;A</text><text y="59" class="line">Open an approved, effective clause.</text><text y="83" class="line">Verify the answer’s exact quotation.</text></g>
+  <g transform="translate(750 198)"><text class="label">AGENT 03</text><text y="31" class="title">Personal-data discovery</text><text y="59" class="line">Inspect read-only schema metadata.</text><text y="83" class="line">Classify fields, without reading rows.</text></g>
+  <g class="flow" marker-end="url(#cw-flow-tip)"><path d="M176 296v27"/><path d="M530 296v27"/><path d="M884 296v27"/></g>
+  <rect x="24" y="327" width="304" height="94" rx="8" fill="#fff6e6" stroke="#cc9e52"/><rect x="378" y="327" width="304" height="94" rx="8" class="result"/><rect x="732" y="327" width="304" height="94" rx="8" class="result"/>
+  <g transform="translate(42 353)"><text class="title">Officer sign-off</text><text y="26" class="line">Review evidence; log the decision.</text><text y="49" class="line">Eligible approvals create tickets.</text></g>
+  <g transform="translate(396 353)"><text class="title">Cited answer or referral</text><text y="26" class="line">Quote policy, clarify or refer.</text><text y="49" class="line">Never grant an exception.</text></g>
+  <g transform="translate(750 353)"><text class="title">Fields for privacy review</text><text y="26" class="line">Flag candidate columns or report</text><text y="49" class="line">that the scan was incomplete.</text></g>
+  <g class="signal"><path d="M328 260h20v180h712v-180h-24"/><path d="M682 260h20v180"/><path d="M530 440v17" marker-end="url(#cw-trace-tip)"/></g>
+  <rect x="24" y="461" width="1032" height="50" rx="8" fill="#dcefea" stroke="#86b4ab"/>
+  <text x="42" y="493" class="title">OpenTelemetry → LangWatch</text><text x="385" y="492" class="line">All three agents export spans, timings and evaluation results.</text>
+</svg>

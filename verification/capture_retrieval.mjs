@@ -29,7 +29,7 @@ try {
   const screenshot = (element, name) => element.screenshot({path:fileURLToPath(new URL(`screens/${name}.png`, directory))});
   await page.goto('http://127.0.0.1:18879/observability.html');
   await page.getByText(receipt.trace_id, {exact:true}).waitFor();
-  await screenshot(page.locator('#architecture'), 'architecture');
+  await screenshot(page.locator('#cw-architecture-map'), 'architecture');
   await screenshot(page.locator('#query-access'), 'retrieval');
   await page.setContent('<meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;color:#142b3d}article{padding:32px;background:#f3f6f8}h1{margin:0;font-size:28px}p{color:#415b6b}pre{padding:18px;border:1px solid #bfd0d7;background:white;border-radius:6px;font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}code{color:#215655}</style><article><h1>LangWatch trace digest</h1><p>Verbatim lines from the project API’s formatted_trace, with long lines wrapped. Other attributes omitted.</p><code></code><pre></pre></article>');
   await page.locator('code').evaluate((node, text) => {node.textContent = text;}, `GET ${tracePath}`);
