@@ -74,4 +74,4 @@ In a separate recorded end-to-end run, the team ingested **three historical RBI 
 2. Run `sh verification/prepare.sh` to download and verify the three historical PDFs, then `docker compose up -d --build`. For a first run without the optional live Q&A judges, set `POLICY_EVAL_LIVE=0` before building.
 3. Open `http://127.0.0.1:8790`, choose **Add Source**, and upload a fictional V1/V2 PDF. New investigations need working chat and embedding deployments. The no-key alternative is the public tour above.
 
-[Operator handbook: setup, evaluation, mail, testing and backups](OPERATIONS.md) · [Architecture](ARCHITECTURE.md) · [Public PDF sources](public_demo/USAGE.md) · [Share a judge link with GitHub Pages or zrok](docs/SHARING.md)
+[Operator handbook: setup, evaluation, mail, testing and backups](OPERATIONS.md) · [Architecture](ARCHITECTURE.md) · [Public PDF sources](public_demo/USAGE.md)
